@@ -53,6 +53,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="model-v1.${GITHUB_RUN_NUMBER}"
-          gh release create "$VERSION" model/model.joblib model/metrics.json \
+          gh release create "$VERSION" -R "$GITHUB_REPO" \
+            model/model.joblib model/metrics.json \
             --title "Churn model $VERSION" \
             --notes-file model/metrics.json
