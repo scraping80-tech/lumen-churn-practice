@@ -55,5 +55,6 @@ jobs:
           VERSION="model-v1.${GITHUB_RUN_NUMBER}"
           gh release create "$VERSION" -R "$GITHUB_REPO" \
             model/model.joblib model/metrics.json \
+            --target "$GITHUB_SHA" \
             --title "Churn model $VERSION" \
             --notes-file model/metrics.json
