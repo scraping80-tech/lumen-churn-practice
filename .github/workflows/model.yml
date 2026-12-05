@@ -44,6 +44,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
           name: churn-model
@@ -53,8 +54,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="model-v1.${GITHUB_RUN_NUMBER}"
-          gh release create "$VERSION" -R "$GITHUB_REPO" \
+          gh release create "$VERSION" -R "$GITHUB_REPO" --target main \
             model/model.joblib model/metrics.json \
-            --target "$GITHUB_SHA" \
             --title "Churn model $VERSION" \
             --notes-file model/metrics.json
